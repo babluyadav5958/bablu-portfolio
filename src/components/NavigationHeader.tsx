@@ -3,7 +3,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const Navigation = () => {
+import whatsappLogo from '@/assets/whatsapp-logo.svg';
+
+const NavigationHeader = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -21,7 +23,7 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="text-2xl font-bold text-gradient">
-            Portfolio
+            Bablu Yadav
           </Link>
 
           {/* Desktop Menu */}
@@ -35,9 +37,12 @@ const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="outline" className="ml-4">
-              Let's Talk
-            </Button>
+            <a href="https://wa.me/918460275958">
+              <Button variant="outline" className="ml-4">
+                <img src={whatsappLogo} alt="Whatsapp" style={{maxWidth: '100%', width:'30px'}} />
+                Whatsapp
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -63,9 +68,12 @@ const Navigation = () => {
                   {item.name}
                 </Link>
               ))}
-              <Button variant="outline" className="w-fit">
-                Let's Talk
-              </Button>
+              <a href="https://wa.me/918460275958">
+                <Button variant="outline" className="w-fit">
+                  <img src={whatsappLogo} alt="Whatsapp" style={{maxWidth: '100%', width:'30px'}} />
+                  Whatsapp
+                </Button>
+              </a>
             </div>
           </div>
         )}
@@ -74,4 +82,4 @@ const Navigation = () => {
   );
 };
 
-export default Navigation;
+export default NavigationHeader;

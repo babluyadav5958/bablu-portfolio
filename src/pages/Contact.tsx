@@ -6,33 +6,31 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import Navigation from '@/components/Navigation';
+import NavigationHeader from '@/components/NavigationHeader';
 
 const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hello@designer.com',
-    href: 'mailto:hello@designer.com'
+    value: 'babaluyadav555@gmail.com',
+    href: 'mailto:babaluyadav555@gmail.com'
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: '+1 (555) 123-4567',
-    href: 'tel:+15551234567'
+    value: '+91 8460275958',
+    href: 'tel:+918460275958'
   },
   {
     icon: MapPin,
     label: 'Location',
-    value: 'San Francisco, CA',
+    value: 'Ahmedabad, India',
     href: '#'
   }
 ];
 
 const socialLinks = [
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Dribbble, href: '#', label: 'Dribbble' }
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/bablu-yadav-970689142?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app', label: 'LinkedIn' },
 ];
 
 const Contact = () => {
@@ -63,7 +61,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <NavigationHeader />
       
       <section className="pt-28 pb-20">
         <div className="container mx-auto px-6">
@@ -71,13 +69,14 @@ const Contact = () => {
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
               Let's <span className="text-gradient">Connect</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Have a project in mind or just want to say hello? I'd love to hear from you. 
               Let's create something amazing together.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-16">
+          <div className="flex justify-center">
+          <div className="grid gap-16 max-w-[400px] w-full">
             {/* Contact Info */}
             <div className="animate-slide-in">
               <h2 className="text-3xl font-bold mb-8">Get in Touch</h2>
@@ -85,10 +84,10 @@ const Contact = () => {
               <div className="space-y-6 mb-12">
                 {contactInfo.map((item, index) => (
                   <Card key={item.label} className="hover-lift">
-                    <CardContent className="p-6">
+                    <CardContent className="p-3 md:p-6">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 gradient-primary rounded-full flex items-center justify-center">
-                          <item.icon className="h-6 w-6 text-primary-foreground" />
+                        <div className="w-10 md:w-12 h-10 md:h-12 gradient-primary rounded-full flex items-center justify-center">
+                          <item.icon className="w-5 md:h-6 h-5 md:w-6 text-primary-foreground" />
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">{item.label}</p>
@@ -115,6 +114,7 @@ const Contact = () => {
                       href={social.href}
                       className="w-12 h-12 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-full flex items-center justify-center transition-all duration-300 hover-scale"
                       aria-label={social.label}
+                      target='_blank'
                     >
                       <social.icon className="h-5 w-5" />
                     </a>
@@ -124,7 +124,7 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <div className="animate-scale-in">
+            <div className="animate-scale-in hidden">
               <Card className="shadow-elegant">
                 <CardContent className="p-8">
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -188,6 +188,8 @@ const Contact = () => {
               </Card>
             </div>
           </div>
+          </div>
+
         </div>
       </section>
     </div>

@@ -38,16 +38,32 @@
     --radius: 0.75rem;
 
     /* Design System Extensions */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(268 83% 70%));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(217 32% 94%));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-    
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--primary-glow))
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      hsl(var(--accent)),
+      hsl(268 83% 70%)
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      hsl(var(--background)),
+      hsl(217 32% 94%)
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--accent)) 100%
+    );
+
     --shadow-sm: 0 2px 8px hsl(var(--primary) / 0.1);
     --shadow-md: 0 8px 25px hsl(var(--primary) / 0.15);
     --shadow-lg: 0 20px 40px hsl(var(--primary) / 0.2);
     --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.3);
-    
+
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -98,55 +114,61 @@
   .gradient-primary {
     background: var(--gradient-primary);
   }
-  
+
   .gradient-accent {
     background: var(--gradient-accent);
   }
-  
+
   .gradient-hero {
     background: var(--gradient-hero);
   }
-  
+
   .shadow-elegant {
     box-shadow: var(--shadow-md);
   }
-  
+
   .shadow-glow {
     box-shadow: var(--shadow-glow);
   }
-  
+
   .transition-smooth {
     transition: var(--transition-smooth);
   }
-  
+
   .transition-spring {
     transition: var(--transition-spring);
   }
-  
+
   .hover-scale {
     @apply transition-smooth hover:scale-105;
   }
-  
+
   .hover-lift {
     @apply transition-smooth hover:-translate-y-2 hover:shadow-elegant;
   }
-  
+
   .text-gradient {
     @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
   }
-  
+
   .nav-link {
     @apply relative text-muted-foreground transition-smooth hover:text-foreground;
   }
-  
+
   .nav-link::after {
     @apply absolute -bottom-1 left-0 h-0.5 w-0 transition-all duration-300 ease-out;
-    content: '';
+    content: "";
     background: var(--gradient-primary);
   }
-  
+
   .nav-link:hover::after,
   .nav-link.active::after {
     @apply w-full;
+  }
+}
+
+@media (max-width: 500px) {
+  .swiper-slide {
+    width: 100% !important;
   }
 }

@@ -1,11 +1,11 @@
-import Navigation from '@/components/Navigation';
+import NavigationHeader from '@/components/NavigationHeader';
 import Hero from '@/components/Hero';
 import FeaturedWork from '@/components/FeaturedWork';
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <NavigationHeader />
       <Hero />
       <FeaturedWork />
     </div>

@@ -1,6 +1,7 @@
 import { ArrowRight, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/hero-image.jpg';
+import resumeDownload from '@/assets/Bablu-Yadav-Resume.pdf';
 
 const Hero = () => {
   return (
@@ -8,24 +9,28 @@ const Hero = () => {
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
-            <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-              Creative
-              <span className="text-gradient block">UI/UX Designer</span>
+            <h1 className="text-2xl md:text-5xl font-bold mb-6 leading-tight">
+              Web & UI/UX Designer
+              <span className="text-gradient block text-5xl md:text-7xl">Bablu Yadav</span>
             </h1>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              I craft exceptional digital experiences through innovative design, 
-              user-centered thinking, and pixel-perfect execution. Let's bring 
-              your vision to life.
-            </p>
+            <p className="text-base md:text-xl text-muted-foreground mb-8 leading-relaxed text-justify">
+               Highly skilled Web & UI/UX Designer with 8+ year of experience in creating visually appealing and user
+friendly websites. Seeking a challenging position to utilize my expertise in Front-end Web
+ Designer, UI/UX design, WordPress development and project management to deliver
+ outstanding web solutions.</p>
             <div className="flex flex-col sm:flex-row gap-4">
+              <a href="/portfolio">
               <Button size="lg" className="group">
                 View My Work
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+                </Button>
+              </a>
+              <a href={resumeDownload} download>
               <Button variant="outline" size="lg" className="group">
                 <Download className="mr-2 h-4 w-4" />
                 Download Resume
               </Button>
+              </a>
             </div>
           </div>
           

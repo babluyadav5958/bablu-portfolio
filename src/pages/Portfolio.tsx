@@ -3,69 +3,114 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Filter } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Navigation from '@/components/Navigation';
-import projectMobile from '@/assets/project-mobile.jpg';
+import NavigationHeader from '@/components/NavigationHeader';
+import drEarthAppMain from '@/assets/mobile/dr-earth-main-thumb.png';
 import projectDashboard from '@/assets/project-dashboard.jpg';
 import projectEcommerce from '@/assets/project-ecommerce.jpg';
+import gtCRMWebApp from '@/assets/saas/gt-crm-main-thumb.jpg';
+import talkCenterMain from '@/assets/saas/talk-center-main-thumb.jpg';
+import dmsMain from '@/assets/saas/dms-main-thumb.jpg';
+import workMetricMain from '@/assets/saas/workmetric-main.jpg';
+import yamsMain from '@/assets/saas/yams-main-thumb.jpg';
+import gtClientMain from '@/assets/saas/gtclient-main-thumb.jpg';
+import omgWoogMain from '@/assets/saas/omg-woof-main-thumb.jpg';
+import websiteMain from '@/assets/website/web-main-thumb.jpg';
+
+import gtCrmAppMain from '@/assets/mobile/gt-crm-main-thumb.jpg';
+import vwHealthAppMain from '@/assets/mobile/vw-health-main-thumb.jpg';
 
 const projects = [
   {
     id: 1,
-    title: 'FinanceFlow Mobile App',
+    title: 'Dr Earth Mobile App',
     category: 'Mobile App',
     description: 'A comprehensive financial management app with intuitive UI and seamless user experience.',
-    image: projectMobile,
-    year: '2024',
-    tags: ['Mobile', 'Fintech', 'iOS', 'Android']
+    image: drEarthAppMain,
+    // tags: ['Mobile', 'Fintech', 'iOS', 'Android']
   },
   {
     id: 2,
-    title: 'Analytics Dashboard',
+    title: 'Grant Thornton CRM',
     category: 'Web Application',
     description: 'Data visualization platform with complex information architecture and clean interface.',
-    image: projectDashboard,
-    year: '2024',
-    tags: ['Web', 'Dashboard', 'Analytics', 'SaaS']
+    image: gtCRMWebApp,
+    // tags: ['Web', 'Dashboard', 'Analytics', 'SaaS']
   },
   {
     id: 3,
-    title: 'E-commerce Platform',
-    category: 'E-commerce',
+    title: 'Talk Center Pro',
+    category: 'Web Application',
     description: 'Modern shopping experience with focus on conversion optimization and user engagement.',
-    image: projectEcommerce,
-    year: '2023',
-    tags: ['E-commerce', 'Web', 'Retail', 'UX']
+    image: talkCenterMain,
+    // tags: ['E-commerce', 'Web', 'Retail', 'UX']
   },
   {
     id: 4,
-    title: 'Healthcare Management System',
-    category: 'Healthcare',
+    title: 'Grant Thornton (DMS)',
+    category: 'Web Application',
     description: 'Patient management system focusing on accessibility and healthcare professional workflows.',
-    image: projectDashboard,
-    year: '2023',
-    tags: ['Healthcare', 'Web', 'Accessibility', 'Enterprise']
+    image: dmsMain,
+    // tags: ['Healthcare', 'Web', 'Accessibility', 'Enterprise']
   },
   {
     id: 5,
-    title: 'Food Delivery App',
-    category: 'Mobile App',
+    title: 'Workmetric',
+    category: 'Web Application',
     description: 'Local food delivery platform with real-time tracking and seamless ordering experience.',
-    image: projectMobile,
-    year: '2023',
-    tags: ['Mobile', 'Food', 'Delivery', 'Real-time']
+    image: workMetricMain,
+    // tags: ['Mobile', 'Food', 'Delivery', 'Real-time']
   },
   {
     id: 6,
-    title: 'Creative Agency Website',
-    category: 'Website',
+    title: 'Yoboho Asset Management System',
+    category: 'Web Application',
     description: 'Portfolio website for creative agency showcasing their work with interactive elements.',
-    image: projectEcommerce,
-    year: '2022',
-    tags: ['Website', 'Portfolio', 'Creative', 'Interactive']
-  }
+    image: yamsMain,
+    // tags: ['Website', 'Portfolio', 'Creative', 'Interactive']
+  },
+  {
+    id: 7,
+    title: 'Grant Thornton Client',
+    category: 'Web Application',
+    description: 'Portfolio website for creative agency showcasing their work with interactive elements.',
+    image: gtClientMain,
+    // tags: ['Website', 'Portfolio', 'Creative', 'Interactive']
+  },
+  {
+    id: 8,
+    title: 'Grant Thornton CRM Mobile App',
+    category: 'Mobile App',
+    description: 'A comprehensive financial management app with intuitive UI and seamless user experience.',
+    image: gtCrmAppMain,
+    // tags: ['Mobile', 'Fintech', 'iOS', 'Android']
+  },
+  {
+    id: 9,
+    title: 'VW Health Mobile App',
+    category: 'Mobile App',
+    description: 'A comprehensive financial management app with intuitive UI and seamless user experience.',
+    image: vwHealthAppMain,
+    // tags: ['Mobile', 'Fintech', 'iOS', 'Android']
+  },
+  {
+    id: 10,
+    title: 'OMG Woof',
+    category: 'Web Application',
+    description: 'A comprehensive financial management app with intuitive UI and seamless user experience.',
+    image: omgWoogMain,
+    // tags: ['Mobile', 'Fintech', 'iOS', 'Android']
+  },
+  {
+    id: 11,
+    title: 'Website',
+    category: 'Website',
+    description: 'A comprehensive financial management app with intuitive UI and seamless user experience.',
+    image: websiteMain,
+    // tags: ['Mobile', 'Fintech', 'iOS', 'Android']
+  },
 ];
 
-const categories = ['All', 'Mobile App', 'Web Application', 'E-commerce', 'Healthcare', 'Website'];
+const categories = ['All', 'Mobile App', 'Web Application', 'Website'];
 
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -76,7 +121,7 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <NavigationHeader />
       
       <section className="pt-28 pb-20">
         <div className="container mx-auto px-6">
@@ -84,7 +129,7 @@ const Portfolio = () => {
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
               My <span className="text-gradient">Portfolio</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto">
               A comprehensive collection of my design work spanning mobile apps, 
               web applications, and digital experiences.
             </p>
@@ -118,7 +163,7 @@ const Portfolio = () => {
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-70 object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <Link
@@ -131,15 +176,14 @@ const Portfolio = () => {
                   <div className="p-6">
                     <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
                       <span>{project.category}</span>
-                      <span>{project.year}</span>
                     </div>
                     <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-muted-foreground mb-4">
+                    {/* <p className="text-muted-foreground mb-4">
                       {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
+                    </p> */}
+                    {/* <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
@@ -148,7 +192,7 @@ const Portfolio = () => {
                           {tag}
                         </span>
                       ))}
-                    </div>
+                    </div> */}
                   </div>
                 </CardContent>
               </Card>
