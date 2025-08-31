@@ -160,17 +160,19 @@ const Portfolio = () => {
               >
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden">
+                    <Link
+                      to={`/project/${project.id}`}>
                     <img
                       src={project.image}
                       alt={project.title}
                       className="w-full h-70 object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <Link
-                      to={`/project/${project.id}`}
+                    <span
                       className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover-scale"
                     >
                       <ArrowUpRight className="h-4 w-4" />
+                    </span>
                     </Link>
                   </div>
                   <div className="p-6">
@@ -178,7 +180,8 @@ const Portfolio = () => {
                       <span>{project.category}</span>
                     </div>
                     <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
-                      {project.title}
+                      <Link
+                      to={`/project/${project.id}`}>{project.title}</Link>
                     </h3>
                     {/* <p className="text-muted-foreground mb-4">
                       {project.description}
